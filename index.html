@@ -1,0 +1,54 @@
+<h3>البريد الإلكتروني</h3>
+                <p>sultan1122@gmail.com</p>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <h3>رقم الهاتف</h3>
+                <p>0541159537</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="dynamic-footer">
+        <p>جميع الحقوق محفوظة ©️ مدارس الحديثة الأهلية</p>
+        <div id="datetime-display">جاري تحميل الوقت والتاريخ...</div>
+    </footer>
+
+
+    <script>
+        // 1. ميزة الترحيب الديناميكي باسم الزائر عند فتح الموقع
+        window.onload = function() {
+            let visitorName = prompt("أهلاً بك! فضلاً أدخل اسمك لزيارة موقع سلطان الجهني:");
+            
+            if (visitorName != null && visitorName != "") {
+                document.getElementById("welcome-title").innerText = "مرحباً بك يا " + visitorName + " في موقعي الشخصي";
+                alert("مرحباً بك يا " + visitorName + "، نتمنى لك تصفحاً ممتعاً!");
+            }
+        };
+
+        // 2. ميزة تحديث وعرض الوقت والتاريخ الحالي بشكل حي ومستمر
+        function updateDateTime() {
+            const now = new Date();
+            
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            
+            const formattedDateTime = now.toLocaleDateString('ar-SA', options);
+            document.getElementById('datetime-display').innerText = "التاريخ والوقت الحالي: " + formattedDateTime;
+        }
+
+        // تحديث الوقت كل ثانية واحدة
+        setInterval(updateDateTime, 1000);
+        
+        // استدعاء الدالة فوراً عند تشغيل الصفحة
+        updateDateTime();
+    </script>
+</body>
+</html>
